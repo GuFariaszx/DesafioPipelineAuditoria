@@ -38,20 +38,21 @@ lista_limpa = limpar_vendas(coleta_valores)
 fatTotal, media = analisar_dados(lista_limpa)
 
 def definir_status(media):
-    if media >= 5000:
+    if media > 5000:
         return "Alta Performance"
-    elif 2000 < media < 5000:
+    elif 2000 <= media <= 5000:
         return "Performance Estável"
     else:
         return "Performance Crítica"
     
+status = definir_status(media)
 
-
+print("\nRELATÓRIO : ")
 print(f"Nome da Filial: {name}")
 print(f"Lista limpa: {lista_limpa}")
-print(f"Faturamento total: {fatTotal}")
-print(f"Média: {media}")
-
+print(f"Faturamento total: R${fatTotal:.2f}")
+print(f"Média: R${media:.2f}")
+print(f"Status de Performance: {status}")
 
 
     
